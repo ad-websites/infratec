@@ -1,9 +1,257 @@
 /* ==========================================================================
-   INFRATEC — Animações CSS leves (tema elétrico)
-   Conteúdo sempre visível por padrão; respeita prefers-reduced-motion.
+   INFRATEC — Animações Elétricas e Tecnológicas (CSS + GSAP)
+   - Conteúdo sempre visível se JS falhar.
+   - Circuitos energizados com pulsos de corrente laranja, nós que acendem,
+     ignição da lâmpada da logo, brilho nos botões e fluxo contínuo nas etapas.
+   - Em prefers-reduced-motion: reduce, remove movimentos bruscos/vestibulares
+     mas preserva o brilho elétrico suave e o indicador de progresso.
    ========================================================================== */
 
-/* Pulsação suave no botão fixo de WhatsApp */
+/* 1. Circuitos energizados no Hero */
+.hero-circuit-overlay {
+  opacity: 0.92;
+}
+
+.hero-circuit-path {
+  fill: none;
+  stroke: rgba(232, 112, 42, 0.34);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Feixe luminoso que corre continuamente sobre cada linha do circuito */
+@keyframes circuitCurrentFlow {
+  0% {
+    stroke-dashoffset: 620;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  72% {
+    opacity: 0.95;
+  }
+  92% {
+    stroke-dashoffset: -140;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -140;
+    opacity: 0;
+  }
+}
+
+.hero-circuit-pulse {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 95 680;
+  stroke-dashoffset: 620;
+  opacity: 0;
+  animation: circuitCurrentFlow 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.pulse-1 { animation-delay: 0.1s; animation-duration: 3.8s; }
+.pulse-2 { animation-delay: 0.6s; animation-duration: 3.4s; }
+.pulse-3 { animation-delay: 1.2s; animation-duration: 4.1s; }
+.pulse-4 { animation-delay: 0.4s; animation-duration: 4.5s; }
+.pulse-5 { animation-delay: 1.8s; animation-duration: 4.0s; }
+.pulse-6 { animation-delay: 0.25s; animation-duration: 4.2s; }
+.pulse-7 { animation-delay: 1.0s; animation-duration: 3.6s; }
+.pulse-8 { animation-delay: 1.5s; animation-duration: 4.6s; }
+.pulse-9 { animation-delay: 2.2s; animation-duration: 4.1s; }
+.pulse-10 { animation-delay: 0.8s; animation-duration: 3.9s; }
+
+/* Nós circulares (vias PCB) que acendem quando a corrente chega */
+@keyframes nodeSpark {
+  0%, 58%, 100% {
+    fill: #1f2225;
+    stroke: rgba(232, 112, 42, 0.65);
+    filter: none;
+  }
+  72% {
+    fill: #ffaa64;
+    stroke: #ffe5c4;
+    filter: drop-shadow(0 0 8px rgba(255, 154, 77, 0.95));
+  }
+  84% {
+    fill: #e8702a;
+    stroke: #ff9a4d;
+    filter: drop-shadow(0 0 4px rgba(232, 112, 42, 0.7));
+  }
+}
+
+.hero-circuit-node {
+  fill: #1f2225;
+  stroke: rgba(232, 112, 42, 0.72);
+  stroke-width: 2;
+  animation: nodeSpark 4.2s ease-in-out infinite;
+}
+
+.node-1 { animation-delay: 0.1s; animation-duration: 3.8s; }
+.node-2 { animation-delay: 0.6s; animation-duration: 3.4s; }
+.node-3 { animation-delay: 1.2s; animation-duration: 4.1s; }
+.node-4 { animation-delay: 0.4s; animation-duration: 4.5s; }
+.node-5 { animation-delay: 1.8s; animation-duration: 4.0s; }
+.node-6 { animation-delay: 0.25s; animation-duration: 4.2s; }
+.node-7 { animation-delay: 1.0s; animation-duration: 3.6s; }
+.node-8 { animation-delay: 1.5s; animation-duration: 4.6s; }
+.node-9 { animation-delay: 2.2s; animation-duration: 4.1s; }
+.node-10 { animation-delay: 0.8s; animation-duration: 3.9s; }
+
+/* 2. Ignição e aura da lâmpada na logo da abertura */
+@keyframes bulbGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(232, 112, 42, 0.55), 0 0 22px rgba(232, 112, 42, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 154, 77, 0.95), 0 0 42px rgba(232, 112, 42, 0.82);
+  }
+}
+
+@keyframes bulbRingRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.hero-bulb-stage::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #ff9a4d;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-bulb-stage.is-lit {
+  animation: bulbGlow 3s ease-in-out infinite;
+}
+
+.hero-bulb-stage.is-lit::after {
+  animation: bulbRingRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* 3. Feixe de brilho elétrico no botão principal do Hero */
+@keyframes electricSweep {
+  0%, 70% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.85;
+  }
+  96% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.btn--electric {
+  overflow: hidden;
+}
+
+.btn--electric::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 240, 224, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: electricSweep 4.6s ease-in-out infinite;
+}
+
+/* 4. Moldura da foto da equipe com cantos técnicos brilhando suavemente */
+@keyframes frameAccentGlow {
+  0%, 100% {
+    border-color: rgba(232, 112, 42, 0.5);
+    box-shadow: 0 18px 42px rgba(22, 24, 26, 0.35), 0 0 18px rgba(232, 112, 42, 0.14);
+  }
+  50% {
+    border-color: rgba(255, 154, 77, 0.9);
+    box-shadow: 0 18px 42px rgba(22, 24, 26, 0.35), 0 0 30px rgba(232, 112, 42, 0.32);
+  }
+}
+
+.hero-photo-frame {
+  animation: frameAccentGlow 4.5s ease-in-out infinite;
+}
+
+/* 5. Conector de energia correndo entre as etapas de "Como funciona" no desktop */
+@media (min-width: 960px) {
+  .steps-grid::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgba(232, 112, 42, 0.2) 0%,
+      rgba(255, 154, 77, 0.9) 50%,
+      rgba(232, 112, 42, 0.2) 100%
+    );
+    background-size: 200% 100%;
+    animation: stepLineFlow 3.4s linear infinite;
+    pointer-events: none;
+  }
+
+  .step-card {
+    background: #25282c;
+    z-index: 1;
+  }
+}
+
+@keyframes stepLineFlow {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 6. Nós luminosos na trilha de circuito lateral do scroll (desktop >=1280px) */
+.scroll-circuit-stop {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #2f3236;
+  border: 2px solid rgba(232, 112, 42, 0.38);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.scroll-circuit-stop.is-energized {
+  background: #ff9a4d;
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(232, 112, 42, 0.9);
+}
+
+/* 7. Pulsação suave no botão fixo de WhatsApp */
 @keyframes whatsappPulse {
   0% {
     box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.52), 0 8px 24px rgba(25, 158, 75, 0.42);
@@ -20,22 +268,7 @@
   animation: whatsappPulse 2.6s ease-out infinite;
 }
 
-/* Brilho suave na lâmpada da logo na abertura */
-@keyframes bulbGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 2px rgba(232, 112, 42, 0.45), 0 0 20px rgba(232, 112, 42, 0.32);
-  }
-  50% {
-    box-shadow: 0 0 0 3px rgba(245, 126, 54, 0.8), 0 0 34px rgba(232, 112, 42, 0.65);
-  }
-}
-
-.hero-bulb-stage.is-lit {
-  animation: bulbGlow 3.2s ease-in-out infinite;
-}
-
-/* Micro-animações dos ícones dos serviços (hover e toque) */
+/* 8. Micro-animações dos ícones dos serviços (hover e toque) */
 @keyframes spinSnowflake {
   from {
     transform: rotate(0deg);
@@ -62,8 +295,8 @@
     filter: drop-shadow(0 0 0 rgba(232, 112, 42, 0));
   }
   50% {
-    transform: scale(1.14);
-    filter: drop-shadow(0 0 8px rgba(245, 126, 54, 0.9));
+    transform: scale(1.16);
+    filter: drop-shadow(0 0 10px rgba(255, 154, 77, 0.95));
   }
 }
 
@@ -75,6 +308,22 @@
   50% {
     transform: translateY(-3px) rotate(-6deg);
   }
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), #ffaa64);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover::after,
+.service-card.is-touched::after {
+  width: 100%;
 }
 
 .service-card:hover .icon-snowflake,
@@ -102,7 +351,7 @@
   animation: tagShine 0.9s ease-in-out infinite;
 }
 
-/* Transição limpa entre etapas do formulário */
+/* 9. Transição limpa entre etapas do formulário */
 @keyframes stepFadeIn {
   from {
     opacity: 0;
@@ -118,37 +367,32 @@
   animation: stepFadeIn 0.26s ease-out;
 }
 
-/* Linhas de circuito SVG no Hero */
-.hero-circuit-path {
-  fill: none;
-  stroke: #e8702a;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.55;
-}
-
-.hero-circuit-node {
-  fill: #1f2225;
-  stroke: #f57e36;
-  stroke-width: 2;
-}
-
-/* Respeito integral à preferência de movimento reduzido */
+/* 10. Respeito inteligente a prefers-reduced-motion:
+   Desativa movimentos amplos/giratórios que causam desconforto vestibular,
+   preservando o brilho suave das linhas de circuito e o progresso de rolagem. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .scroll-circuit-rail {
-    display: none !important;
+  .hero-bulb-stage.is-lit::after,
+  .service-card:hover .icon-snowflake,
+  .service-card.is-touched .icon-snowflake,
+  .service-card:hover .icon-tag,
+  .service-card.is-touched .icon-tag,
+  .whatsapp-float {
+    animation: none !important;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .hero-circuit-pulse {
+    animation-duration: 7.5s;
+  }
+
+  .hero-circuit-node {
+    animation-duration: 7.5s;
+  }
+
+  .btn--electric::after {
+    animation-duration: 7.5s;
   }
 }

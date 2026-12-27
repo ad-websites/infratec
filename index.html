@@ -103,6 +103,12 @@
     <div class="scroll-circuit-track">
       <div class="scroll-circuit-fill" id="scroll-circuit-fill"></div>
       <div class="scroll-circuit-spark" id="scroll-circuit-spark"></div>
+      <span class="scroll-circuit-stop" style="top: 0%" data-stop="0"></span>
+      <span class="scroll-circuit-stop" style="top: 18%" data-stop="18"></span>
+      <span class="scroll-circuit-stop" style="top: 38%" data-stop="38"></span>
+      <span class="scroll-circuit-stop" style="top: 56%" data-stop="56"></span>
+      <span class="scroll-circuit-stop" style="top: 74%" data-stop="74"></span>
+      <span class="scroll-circuit-stop" style="top: 92%" data-stop="92"></span>
     </div>
   </div>
 
@@ -174,19 +180,67 @@
          SEÇÃO 1 — ABERTURA (HERO)
          ===================================================================== -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <!-- Linhas de circuito sutis no fundo (tema lâmpada em circuito da logo) -->
+      <!-- Rede de circuitos elétricos energizados (tema lâmpada em circuito da logo) -->
       <div class="hero-circuit-overlay" aria-hidden="true">
-        <svg class="hero-circuit-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice">
-          <path class="hero-circuit-path" d="M 0 120 L 140 120 L 185 75 L 340 75" />
-          <path class="hero-circuit-path" d="M 0 210 L 90 210 L 130 170 L 260 170" />
-          <path class="hero-circuit-path" d="M 1200 110 L 1040 110 L 990 160 L 820 160" />
-          <path class="hero-circuit-path" d="M 1200 470 L 980 470 L 930 520 L 680 520" />
-          <path class="hero-circuit-path" d="M 70 620 L 70 490 L 130 430 L 290 430" />
-          <circle class="hero-circuit-node" cx="340" cy="75" r="5" />
-          <circle class="hero-circuit-node" cx="260" cy="170" r="4.5" />
-          <circle class="hero-circuit-node" cx="820" cy="160" r="5" />
-          <circle class="hero-circuit-node" cx="680" cy="520" r="5" />
-          <circle class="hero-circuit-node" cx="290" cy="430" r="4.5" />
+        <svg class="hero-circuit-svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <filter id="electric-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="pulse-grad-lr" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E8702A" stop-opacity="0" />
+              <stop offset="50%" stop-color="#FF9A4D" stop-opacity="1" />
+              <stop offset="100%" stop-color="#FFE0BA" stop-opacity="1" />
+            </linearGradient>
+            <linearGradient id="pulse-grad-rl" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#E8702A" stop-opacity="0" />
+              <stop offset="50%" stop-color="#FF9A4D" stop-opacity="1" />
+              <stop offset="100%" stop-color="#FFE0BA" stop-opacity="1" />
+            </linearGradient>
+          </defs>
+
+          <!-- Trilhas base (esquerda -> convergindo para a logo e conteúdo) -->
+          <path class="hero-circuit-path" d="M -20 96 L 148 96 L 198 46 L 440 46" />
+          <path class="hero-circuit-path" d="M -20 175 L 92 175 L 136 131 L 235 131" />
+          <path class="hero-circuit-path" d="M -20 268 L 122 268 L 164 226 L 340 226" />
+          <path class="hero-circuit-path" d="M -20 560 L 110 560 L 166 504 L 460 504" />
+          <path class="hero-circuit-path" d="M 84 740 L 84 615 L 144 555 L 368 555" />
+
+          <!-- Trilhas base (direita -> emoldurando a foto da equipe e sede) -->
+          <path class="hero-circuit-path" d="M 1460 112 L 1245 112 L 1192 165 L 965 165" />
+          <path class="hero-circuit-path" d="M 1460 224 L 1320 224 L 1280 264 L 1140 264" />
+          <path class="hero-circuit-path" d="M 1460 535 L 1185 535 L 1128 592 L 820 592" />
+          <path class="hero-circuit-path" d="M 1345 740 L 1345 635 L 1282 572 L 1040 572" />
+          <path class="hero-circuit-path" d="M 560 -20 L 560 58 L 610 108 L 765 108" />
+
+          <!-- Pulsos de energia correndo continuamente pelas trilhas -->
+          <path class="hero-circuit-pulse pulse-1" stroke="url(#pulse-grad-lr)" filter="url(#electric-glow)" d="M -20 96 L 148 96 L 198 46 L 440 46" />
+          <path class="hero-circuit-pulse pulse-2" stroke="url(#pulse-grad-lr)" filter="url(#electric-glow)" d="M -20 175 L 92 175 L 136 131 L 235 131" />
+          <path class="hero-circuit-pulse pulse-3" stroke="url(#pulse-grad-lr)" filter="url(#electric-glow)" d="M -20 268 L 122 268 L 164 226 L 340 226" />
+          <path class="hero-circuit-pulse pulse-4" stroke="url(#pulse-grad-lr)" filter="url(#electric-glow)" d="M -20 560 L 110 560 L 166 504 L 460 504" />
+          <path class="hero-circuit-pulse pulse-5" stroke="url(#pulse-grad-lr)" filter="url(#electric-glow)" d="M 84 740 L 84 615 L 144 555 L 368 555" />
+
+          <path class="hero-circuit-pulse pulse-6" stroke="url(#pulse-grad-rl)" filter="url(#electric-glow)" d="M 1460 112 L 1245 112 L 1192 165 L 965 165" />
+          <path class="hero-circuit-pulse pulse-7" stroke="url(#pulse-grad-rl)" filter="url(#electric-glow)" d="M 1460 224 L 1320 224 L 1280 264 L 1140 264" />
+          <path class="hero-circuit-pulse pulse-8" stroke="url(#pulse-grad-rl)" filter="url(#electric-glow)" d="M 1460 535 L 1185 535 L 1128 592 L 820 592" />
+          <path class="hero-circuit-pulse pulse-9" stroke="url(#pulse-grad-rl)" filter="url(#electric-glow)" d="M 1345 740 L 1345 635 L 1282 572 L 1040 572" />
+          <path class="hero-circuit-pulse pulse-10" stroke="url(#pulse-grad-lr)" filter="url(#electric-glow)" d="M 560 -20 L 560 58 L 610 108 L 765 108" />
+
+          <!-- Nós luminosos (vias de circuito que brilham com a passagem da energia) -->
+          <circle class="hero-circuit-node node-1" cx="440" cy="46" r="5" />
+          <circle class="hero-circuit-node node-2" cx="235" cy="131" r="4.5" />
+          <circle class="hero-circuit-node node-3" cx="340" cy="226" r="4.5" />
+          <circle class="hero-circuit-node node-4" cx="460" cy="504" r="5" />
+          <circle class="hero-circuit-node node-5" cx="368" cy="555" r="4.5" />
+          <circle class="hero-circuit-node node-6" cx="965" cy="165" r="5" />
+          <circle class="hero-circuit-node node-7" cx="1140" cy="264" r="4.5" />
+          <circle class="hero-circuit-node node-8" cx="820" cy="592" r="5" />
+          <circle class="hero-circuit-node node-9" cx="1040" cy="572" r="4.5" />
+          <circle class="hero-circuit-node node-10" cx="765" cy="108" r="4.5" />
         </svg>
       </div>
 
@@ -233,7 +287,7 @@
           </p>
 
           <div class="hero-actions hero-reveal">
-            <a class="btn btn--primary" href="#orcamento">
+            <a class="btn btn--primary btn--electric" href="#orcamento">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
               </svg>
