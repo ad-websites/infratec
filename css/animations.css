@@ -1,0 +1,154 @@
+/* ==========================================================================
+   INFRATEC — Animações CSS leves (tema elétrico)
+   Conteúdo sempre visível por padrão; respeita prefers-reduced-motion.
+   ========================================================================== */
+
+/* Pulsação suave no botão fixo de WhatsApp */
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.52), 0 8px 24px rgba(25, 158, 75, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 8px 24px rgba(25, 158, 75, 0.42);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 8px 24px rgba(25, 158, 75, 0.42);
+  }
+}
+
+.whatsapp-float {
+  animation: whatsappPulse 2.6s ease-out infinite;
+}
+
+/* Brilho suave na lâmpada da logo na abertura */
+@keyframes bulbGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(232, 112, 42, 0.45), 0 0 20px rgba(232, 112, 42, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(245, 126, 54, 0.8), 0 0 34px rgba(232, 112, 42, 0.65);
+  }
+}
+
+.hero-bulb-stage.is-lit {
+  animation: bulbGlow 3.2s ease-in-out infinite;
+}
+
+/* Micro-animações dos ícones dos serviços (hover e toque) */
+@keyframes spinSnowflake {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blinkRecDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes pulseBolt {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(232, 112, 42, 0));
+  }
+  50% {
+    transform: scale(1.14);
+    filter: drop-shadow(0 0 8px rgba(245, 126, 54, 0.9));
+  }
+}
+
+@keyframes tagShine {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+}
+
+.service-card:hover .icon-snowflake,
+.service-card.is-touched .icon-snowflake {
+  animation: spinSnowflake 2.8s linear infinite;
+}
+
+.service-card .rec-dot {
+  fill: #ef4444;
+  transition: opacity 0.2s ease;
+}
+
+.service-card:hover .rec-dot,
+.service-card.is-touched .rec-dot {
+  animation: blinkRecDot 0.9s steps(2, start) infinite;
+}
+
+.service-card:hover .icon-bolt,
+.service-card.is-touched .icon-bolt {
+  animation: pulseBolt 0.85s ease-in-out infinite;
+}
+
+.service-card:hover .icon-tag,
+.service-card.is-touched .icon-tag {
+  animation: tagShine 0.9s ease-in-out infinite;
+}
+
+/* Transição limpa entre etapas do formulário */
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-step.is-active {
+  animation: stepFadeIn 0.26s ease-out;
+}
+
+/* Linhas de circuito SVG no Hero */
+.hero-circuit-path {
+  fill: none;
+  stroke: #e8702a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+.hero-circuit-node {
+  fill: #1f2225;
+  stroke: #f57e36;
+  stroke-width: 2;
+}
+
+/* Respeito integral à preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-circuit-rail {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
